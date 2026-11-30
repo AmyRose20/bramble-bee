@@ -94,8 +94,12 @@ func setup_level() -> void:
 
 	# Move the ceiling to the top of the level
 	ceiling.position.y = level_top
-	# Stop the camera scrolling above the top of the level
-	camera.limit_top = level_top
+
+	# Stop the camera scrolling above the top of the level...
+	# ...unless the screen is taller than the level (e.g. Level 1 on a tall phone).
+	# Then show a bit of extra sky above, so the ground stays at the bottom.
+	var visible_height := get_viewport().get_visible_rect().size.y
+	camera.limit_top = min(level_top, int(SCREEN_HEIGHT - visible_height))
 
 
 func _process(delta: float) -> void:

@@ -7,9 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://b7rndcedgrlqn" path="res://scenes/wasp.tscn" id="5_ejjlu"]
 [ext_resource type="PackedScene" uid="uid://ckv6j7gnclstc" path="res://scenes/bee.tscn" id="6_gbsts"]
 [ext_resource type="Script" uid="uid://btcimcqwoh8q1" path="res://scenes/bee.gd" id="7_3d6ih"]
-[ext_resource type="Texture2D" uid="uid://utixt4u1tofj" path="res://art/btn_left.svg" id="8_6sve2"]
-[ext_resource type="Texture2D" uid="uid://dq6rkj3l24aar" path="res://art/btn_right.svg" id="9_56vtv"]
-[ext_resource type="Texture2D" uid="uid://ccui8emkea5kd" path="res://art/btn_fly.svg" id="10_lesd3"]
+[ext_resource type="PackedScene" uid="uid://dndgwd4jwa1be" path="res://scenes/controls.tscn" id="10_17n5y"]
 [ext_resource type="Texture2D" uid="uid://dwtyut2iwmupf" path="res://art/heart.svg" id="11_64yx1"]
 [ext_resource type="Texture2D" uid="uid://bssogw4h4ghkp" path="res://art/star.svg" id="12_c7h1x"]
 
@@ -102,7 +100,7 @@ position = Vector2(590, -300)
 position = Vector2(360, -500)
 
 [node name="Flower8" parent="." unique_id=1232338847 instance=ExtResource("3_sppnv")]
-position = Vector2(130, -920)
+position = Vector2(140, -760)
 
 [node name="Flower9" parent="." unique_id=1779882258 instance=ExtResource("3_sppnv")]
 position = Vector2(480, -1190)
@@ -153,6 +151,23 @@ rotation = 1.5707964
 position = Vector2(360, -1650)
 rotation = 1.5707964
 
+[node name="Bramble12" parent="." unique_id=1083262297 instance=ExtResource("4_cdd1g")]
+position = Vector2(120, -1280)
+rotation = 1.5707964
+
+[node name="Bramble13" parent="." unique_id=1368507825 instance=ExtResource("4_cdd1g")]
+position = Vector2(620, -1340)
+rotation = 1.5707964
+
+[node name="Bramble14" parent="." unique_id=573727580 instance=ExtResource("4_cdd1g")]
+position = Vector2(130, -1990)
+
+[node name="Bramble15" parent="." unique_id=279306540 instance=ExtResource("4_cdd1g")]
+position = Vector2(700, -1990)
+
+[node name="Bramble16" parent="." unique_id=1835738787 instance=ExtResource("4_cdd1g")]
+position = Vector2(130, -340)
+
 [node name="Wasp" parent="." unique_id=129366656 instance=ExtResource("5_ejjlu")]
 position = Vector2(130, 40)
 patrol_distance = 380.0
@@ -167,6 +182,11 @@ speed = 160.0
 position = Vector2(150, -1930)
 patrol_distance = 400.0
 speed = 170.0
+
+[node name="Wasp4" parent="." unique_id=1356541285 instance=ExtResource("5_ejjlu")]
+position = Vector2(160, 620)
+patrol_distance = 360.0
+speed = 140.0
 
 [node name="Bee" parent="." unique_id=1253724346 instance=ExtResource("6_gbsts")]
 position = Vector2(360, 1000)
@@ -190,25 +210,6 @@ shape = SubResource("WorldBoundaryShape2D_57qmd")
 position = Vector2(720, 0)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_d0u6y")
-
-[node name="Controls" type="CanvasLayer" parent="." unique_id=86345038]
-
-[node name="LeftButton" type="TouchScreenButton" parent="Controls" unique_id=73177692]
-position = Vector2(30, 1100)
-texture_normal = ExtResource("8_6sve2")
-passby_press = true
-action = "move_left"
-
-[node name="RightButton" type="TouchScreenButton" parent="Controls" unique_id=170462647]
-position = Vector2(180, 1100)
-texture_normal = ExtResource("9_56vtv")
-passby_press = true
-action = "move_right"
-
-[node name="FlyButton" type="TouchScreenButton" parent="Controls" unique_id=892770902]
-position = Vector2(470, 1090)
-texture_normal = ExtResource("10_lesd3")
-action = "fly"
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=730267735]
 
@@ -460,3 +461,5 @@ text = "Retry
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 text = "Menu"
+
+[node name="Controls" parent="." unique_id=742164496 instance=ExtResource("10_17n5y")]

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dndgwd4jwa1be"]
+
+[ext_resource type="Texture2D" uid="uid://utixt4u1tofj" path="res://art/btn_left.svg" id="1_cywyo"]
+[ext_resource type="Script" uid="uid://dfsy2r74ucjjr" path="res://scenes/controls.gd" id="1_ihl6s"]
+[ext_resource type="Texture2D" uid="uid://dq6rkj3l24aar" path="res://art/btn_right.svg" id="2_ihl6s"]
+[ext_resource type="Texture2D" uid="uid://ccui8emkea5kd" path="res://art/btn_fly.svg" id="3_jlst0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cywyo"]
+size = Vector2(180, 370)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ihl6s"]
+size = Vector2(180, 370)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jlst0"]
+size = Vector2(360, 370)
+
+[node name="Controls" type="CanvasLayer" unique_id=742164496]
+script = ExtResource("1_ihl6s")
+
+[node name="LeftButton" type="TouchScreenButton" parent="." unique_id=977531629]
+position = Vector2(25, 1100)
+texture_normal = ExtResource("1_cywyo")
+shape = SubResource("RectangleShape2D_cywyo")
+passby_press = true
+action = "move_left"
+
+[node name="RightButton" type="TouchScreenButton" parent="." unique_id=852528549]
+position = Vector2(205, 1100)
+texture_normal = ExtResource("2_ihl6s")
+shape = SubResource("RectangleShape2D_ihl6s")
+passby_press = true
+action = "move_right"
+
+[node name="FlyButton" type="TouchScreenButton" parent="." unique_id=836781260]
+position = Vector2(430, 1090)
+texture_normal = ExtResource("3_jlst0")
+shape = SubResource("RectangleShape2D_jlst0")
+action = "fly"

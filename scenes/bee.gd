@@ -24,7 +24,7 @@ func _ready() -> void:
 func start_invincibility() -> void:
 	invincible = true
 
-	# Flash the bee: fade to see-through and back, 6 times (about 1.5 seconds)
+	# Flash the bee: fade to see-through and back, 4 times (about 1 second)
 	var tween := create_tween()
 	tween.set_loops(4)
 	tween.tween_property(self, "modulate:a", 0.3, 0.12)

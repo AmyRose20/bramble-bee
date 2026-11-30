@@ -6,9 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ccjolkeh6u6pm" path="res://scenes/bramble.tscn" id="4_07lms"]
 [ext_resource type="PackedScene" uid="uid://ckv6j7gnclstc" path="res://scenes/bee.tscn" id="5_gi8m4"]
 [ext_resource type="Script" uid="uid://btcimcqwoh8q1" path="res://scenes/bee.gd" id="6_cwffn"]
-[ext_resource type="Texture2D" uid="uid://utixt4u1tofj" path="res://art/btn_left.svg" id="7_e6lid"]
-[ext_resource type="Texture2D" uid="uid://dq6rkj3l24aar" path="res://art/btn_right.svg" id="8_3g50r"]
-[ext_resource type="Texture2D" uid="uid://ccui8emkea5kd" path="res://art/btn_fly.svg" id="9_iu1m7"]
+[ext_resource type="PackedScene" uid="uid://dndgwd4jwa1be" path="res://scenes/controls.tscn" id="7_kfebt"]
 [ext_resource type="Texture2D" uid="uid://dwtyut2iwmupf" path="res://art/heart.svg" id="10_cywot"]
 [ext_resource type="Texture2D" uid="uid://bssogw4h4ghkp" path="res://art/star.svg" id="11_vrcmr"]
 
@@ -30,7 +28,7 @@ offset_bottom = 1280.0
 color = Color(0.43529412, 0.68235296, 0.33333334, 1)
 
 [node name="Leaf" parent="." unique_id=1290156412 instance=ExtResource("2_jmes4")]
-position = Vector2(180, 180)
+position = Vector2(180, 880)
 
 [node name="Leaf2" parent="." unique_id=280487698 instance=ExtResource("2_jmes4")]
 position = Vector2(520, 720)
@@ -91,24 +89,7 @@ position = Vector2(720, 0)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_d0u6y")
 
-[node name="Controls" type="CanvasLayer" parent="." unique_id=86345038]
-
-[node name="LeftButton" type="TouchScreenButton" parent="Controls" unique_id=73177692]
-position = Vector2(30, 1100)
-texture_normal = ExtResource("7_e6lid")
-passby_press = true
-action = "move_left"
-
-[node name="RightButton" type="TouchScreenButton" parent="Controls" unique_id=170462647]
-position = Vector2(180, 1100)
-texture_normal = ExtResource("8_3g50r")
-passby_press = true
-action = "move_right"
-
-[node name="FlyButton" type="TouchScreenButton" parent="Controls" unique_id=892770902]
-position = Vector2(470, 1090)
-texture_normal = ExtResource("9_iu1m7")
-action = "fly"
+[node name="Controls" parent="." unique_id=742164496 instance=ExtResource("7_kfebt")]
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=730267735]
 

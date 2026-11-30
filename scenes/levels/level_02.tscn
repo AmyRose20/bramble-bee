@@ -6,9 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://ccjolkeh6u6pm" path="res://scenes/bramble.tscn" id="4_n536o"]
 [ext_resource type="PackedScene" uid="uid://ckv6j7gnclstc" path="res://scenes/bee.tscn" id="5_m2jhg"]
 [ext_resource type="Script" uid="uid://btcimcqwoh8q1" path="res://scenes/bee.gd" id="6_q6ljp"]
-[ext_resource type="Texture2D" uid="uid://utixt4u1tofj" path="res://art/btn_left.svg" id="7_4dr30"]
-[ext_resource type="Texture2D" uid="uid://dq6rkj3l24aar" path="res://art/btn_right.svg" id="8_dscar"]
-[ext_resource type="Texture2D" uid="uid://ccui8emkea5kd" path="res://art/btn_fly.svg" id="9_01hg1"]
+[ext_resource type="PackedScene" uid="uid://dndgwd4jwa1be" path="res://scenes/controls.tscn" id="9_c6rld"]
 [ext_resource type="Texture2D" uid="uid://dwtyut2iwmupf" path="res://art/heart.svg" id="10_v5pqk"]
 [ext_resource type="Texture2D" uid="uid://bssogw4h4ghkp" path="res://art/star.svg" id="11_m2te4"]
 
@@ -100,6 +98,24 @@ position = Vector2(360, -170)
 [node name="Bramble3" parent="." unique_id=676764520 instance=ExtResource("4_n536o")]
 position = Vector2(560, -600)
 
+[node name="Bramble4" parent="." unique_id=732620679 instance=ExtResource("4_n536o")]
+position = Vector2(500, 380)
+
+[node name="Bramble5" parent="." unique_id=1117977274 instance=ExtResource("4_n536o")]
+position = Vector2(240, -80)
+
+[node name="Bramble6" parent="." unique_id=7045318 instance=ExtResource("4_n536o")]
+position = Vector2(480, -680)
+
+[node name="Bramble7" parent="." unique_id=1726637685 instance=ExtResource("4_n536o")]
+position = Vector2(220, -900)
+
+[node name="Bramble8" parent="." unique_id=415464906 instance=ExtResource("4_n536o")]
+position = Vector2(240, 230)
+
+[node name="Bramble9" parent="." unique_id=1827514608 instance=ExtResource("4_n536o")]
+position = Vector2(260, -460)
+
 [node name="Bee" parent="." unique_id=1253724346 instance=ExtResource("5_m2jhg")]
 position = Vector2(360, 1000)
 script = ExtResource("6_q6ljp")
@@ -122,25 +138,6 @@ shape = SubResource("WorldBoundaryShape2D_57qmd")
 position = Vector2(720, 0)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_d0u6y")
-
-[node name="Controls" type="CanvasLayer" parent="." unique_id=86345038]
-
-[node name="LeftButton" type="TouchScreenButton" parent="Controls" unique_id=73177692]
-position = Vector2(30, 1100)
-texture_normal = ExtResource("7_4dr30")
-passby_press = true
-action = "move_left"
-
-[node name="RightButton" type="TouchScreenButton" parent="Controls" unique_id=170462647]
-position = Vector2(180, 1100)
-texture_normal = ExtResource("8_dscar")
-passby_press = true
-action = "move_right"
-
-[node name="FlyButton" type="TouchScreenButton" parent="Controls" unique_id=892770902]
-position = Vector2(470, 1090)
-texture_normal = ExtResource("9_01hg1")
-action = "fly"
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=730267735]
 
@@ -392,3 +389,5 @@ text = "Retry
 custom_minimum_size = Vector2(0, 80)
 layout_mode = 2
 text = "Menu"
+
+[node name="Controls" parent="." unique_id=742164496 instance=ExtResource("9_c6rld")]
