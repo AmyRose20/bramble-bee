@@ -24,6 +24,12 @@ Bramble Bee is a portfolio project and my first game. The idea was inspired by t
 - Title screen, pause menu, level complete and game over screens
 - Star rating (1–3 stars based on lives left) with time and flower stats
 - Shared UI theme so every button and panel matches
+- 10 levels with a rising difficulty curve, from a one-screen tutorial to a four-screen finale
+- Scrolling camera that follows the bee through taller levels
+- Progress saved on the device: unlocked levels, best stars and best times
+- Levels screen showing stars earned, with locked levels greyed out
+- Touch zones around the on-screen buttons, so near-misses still count
+- Controls stay pinned to the bottom on any phone screen size
 - Tested on a real Android phone
 
 ## Controls
@@ -33,6 +39,7 @@ Bramble Bee is a portfolio project and my first game. The idea was inspired by t
 | Move left | ◀ button | Left arrow / A |
 | Move right | ▶ button | Right arrow / D |
 | Fly | Yellow Fly button | Space / Up arrow |
+On phones, each button has a large invisible touch zone: the left half of the bottom strip steers, the right half flies.
 
 ## Roadmap
 
@@ -43,7 +50,7 @@ Bramble Bee is a portfolio project and my first game. The idea was inspired by t
 - [x] Part 4: Brambles and lives
 - [x] Part 5: The wasp
 - [x] Part 6: Screens (title, HUD, pause, level complete, game over)
-- [ ] Part 7: Five levels and saving progress
+- [x] Part 7: Five levels and saving progress
 - [ ] Part 8: Art and sound
 - [ ] Part 9: Upload for closed testing
 
