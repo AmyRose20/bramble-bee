@@ -20,11 +20,17 @@ const BOB_TIME := 0.9
 @onready var clouds: Control = $Background/Clouds
 @onready var hills: Control = $Background/Hills
 @onready var bee_sprite: AnimatedSprite2D = $Layout/BeeSpace/BeeSprite
+@onready var sound_button: Button = $SoundButton
+
+const SOUND_ON_ICON := preload("res://art/sound_on.svg")
+const SOUND_OFF_ICON := preload("res://art/sound_off.svg")
 
 
 func _ready() -> void:
 	$Layout/PlayButton.pressed.connect(_on_play_pressed)
 	$Layout/LevelsButton.pressed.connect(_on_levels_pressed)
+	sound_button.pressed.connect(_on_sound_pressed)
+	update_sound_icon()
 
 	# Face the way the scenery makes the bee look like it's flying
 	# (the picture faces left, so flip it to face right)
@@ -80,3 +86,14 @@ func _on_play_pressed() -> void:
 func _on_levels_pressed() -> void:
 	# Open the level select screen
 	get_tree().change_scene_to_file("res://scenes/level_select.tscn")
+
+
+func _on_sound_pressed() -> void:
+	GameData.toggle_sound()
+	update_sound_icon()
+	# A little "bling" when sound comes back on, so you know it worked
+	Sound.play("collect")
+
+
+func update_sound_icon() -> void:
+	sound_button.icon = SOUND_ON_ICON if GameData.sound_on else SOUND_OFF_ICON

@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://bnoifxheia1ec"]
 
 [ext_resource type="Script" uid="uid://dwaukwase2koa" path="res://scenes/title.gd" id="1_4ignj"]
+[ext_resource type="Texture2D" uid="uid://28b252guj4wo" path="res://art/sound_on.svg" id="2_4rr2b"]
 [ext_resource type="Texture2D" uid="uid://rm0vw3dgosqi" path="res://art/clouds.svg" id="2_pyl7j"]
 [ext_resource type="FontFile" uid="uid://cql6fdfwtw4o8" path="res://fonts/Nunito-Bold.ttf" id="2_wosw1"]
+[ext_resource type="Texture2D" uid="uid://bpotwhul232dk" path="res://art/sun.svg" id="2_yql1r"]
 [ext_resource type="Texture2D" uid="uid://b3la3jniq7ti5" path="res://art/hills.svg" id="3_b3w7a"]
 [ext_resource type="SpriteFrames" uid="uid://cg1r7lm4lnsyq" path="res://art/bee_frames.tres" id="5_b3w7a"]
 
@@ -23,6 +25,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Sun" type="TextureRect" parent="Background" unique_id=1934618211]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 30.0
+offset_right = 240.0
+offset_bottom = 250.0
+mouse_filter = 2
+texture = ExtResource("2_yql1r")
 
 [node name="Clouds" type="Control" parent="Background" unique_id=1121384248]
 anchors_preset = 0
@@ -118,3 +129,18 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "Levels
 "
+
+[node name="SoundButton" type="Button" parent="." unique_id=865026950]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -100.0
+offset_top = 28.0
+offset_right = -24.0
+offset_bottom = 92.0
+grow_horizontal = 0
+theme_type_variation = &"WhiteButton"
+icon = ExtResource("2_4rr2b")
+icon_alignment = 1
+expand_icon = true

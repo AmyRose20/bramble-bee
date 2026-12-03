@@ -181,6 +181,7 @@ func _on_flower_collected() -> void:
 	collected_count += 1
 	score += POINTS_PER_FLOWER
 	update_counter()
+	Sound.play("collect")
 
 	# All flowers collected? Level complete!
 	if collected_count == total_flowers:
@@ -194,6 +195,7 @@ func _on_bee_hit() -> void:
 
 	lives -= 1
 	update_lives()
+	Sound.play("hit")
 
 	if lives <= 0:
 		game_over()
@@ -212,6 +214,7 @@ func respawn_bee() -> void:
 
 func level_complete() -> void:
 	is_level_complete = true
+	Sound.play("level_complete")
 	get_tree().paused = true    # freeze the level behind the screen
 
 	# Stars: one for each life left (3 lives = 3 stars)
@@ -252,6 +255,7 @@ func level_complete() -> void:
 
 func game_over() -> void:
 	is_game_over = true
+	Sound.play("game_over")
 	get_tree().paused = true    # freeze the level behind the screen
 
 	game_over_stats.text = "Flowers collected: %d / %d" % [collected_count, total_flowers]

@@ -13,11 +13,12 @@ config_version=5
 config/name="bramble-bee"
 run/main_scene="uid://bnoifxheia1ec"
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://vkrobu7lpmb5"
 
 [autoload]
 
 GameData="*uid://bypcjxfl8mnwc"
+Sound="*uid://vsfe0ruok363"
 
 [display]
 

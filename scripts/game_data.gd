@@ -13,6 +13,7 @@ var unlocked_level := 1
 var best_stars := {}    # e.g. { 1: 3, 2: 2 }
 var best_times := {}    # e.g. { 1: 42.5, 2: 65.0 }  (seconds)
 var best_scores := {}   # e.g. { 1: 1860, 2: 2400 }
+var sound_on := true
 
 
 func _ready() -> void:
@@ -104,6 +105,7 @@ func save_progress() -> void:
 	save.set_value("progress", "best_stars", best_stars)
 	save.set_value("progress", "best_times", best_times)
 	save.set_value("progress", "best_scores", best_scores)
+	save.set_value("settings", "sound_on", sound_on)
 	save.save(SAVE_PATH)
 
 
@@ -116,6 +118,7 @@ func load_progress() -> void:
 	best_stars = save.get_value("progress", "best_stars", {})
 	best_times = save.get_value("progress", "best_times", {})
 	best_scores = save.get_value("progress", "best_scores", {})
+	sound_on = save.get_value("settings", "sound_on", true)
 
 
 # Wipe all progress (handy for testing)
@@ -124,4 +127,10 @@ func reset_progress() -> void:
 	best_stars = {}
 	best_times = {}
 	best_scores = {}
+	save_progress()
+
+
+# Turn sound on or off, and remember it
+func toggle_sound() -> void:
+	sound_on = not sound_on
 	save_progress()
