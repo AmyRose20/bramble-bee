@@ -31,6 +31,15 @@ Bramble Bee is a portfolio project and my first game. The idea was inspired by t
 - Touch zones around the on-screen buttons, so near-misses still count
 - Controls stay pinned to the bottom on any phone screen size
 - Tested on a real Android phone
+- Score system: points for flowers, lives left and finishing quickly, with personal bests saved per level
+- Redesigned HUD with a flowers progress bar
+- Redesigned level complete card with stat boxes, a score box and "New best!"
+- Animated bee and wasps, with wings that rest when the bee lands on a leaf
+- Parallax scrolling backgrounds with drifting clouds, hills and a sun
+- Floating pink flowers that gently bob in mid-air
+- Sound effects for collecting, getting hit, game over and level complete
+- Mute button on the title screen that remembers your choice
+- Custom app icon, including adaptive icons for modern Android phones
 
 ## Controls
 
@@ -50,8 +59,8 @@ On phones, each button has a large invisible touch zone: the left half of the bo
 - [x] Part 4: Brambles and lives
 - [x] Part 5: The wasp
 - [x] Part 6: Screens (title, HUD, pause, level complete, game over)
-- [x] Part 7: Five levels and saving progress
-- [ ] Part 8: Art and sound
+- [x] Part 7: Ten levels and saving progress
+- [x] Part 8: Art and sound
 - [ ] Part 9: Upload for closed testing
 
 ### Phase 2: Testing and launch
