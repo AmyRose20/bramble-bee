@@ -4,6 +4,8 @@ extends Node2D
 const STARTING_LIVES := 3
 # The height of one screen, in pixels
 const SCREEN_HEIGHT := 1280
+# The font for small text (stats)
+const SMALL_FONT := preload("res://fonts/Nunito-Bold.ttf")
 
 # ---------- Level settings (set these in the Inspector for each level) ----------
 
@@ -82,6 +84,9 @@ func _ready() -> void:
 
 	update_counter()
 	update_lives()
+		# Use the smaller, lighter font for the stats text
+	stats_label.add_theme_font_override("font", SMALL_FONT)
+	game_over_stats.add_theme_font_override("font", SMALL_FONT)
 
 
 func setup_level() -> void:

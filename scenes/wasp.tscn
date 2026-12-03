@@ -2,6 +2,21 @@
 
 [ext_resource type="Texture2D" uid="uid://dcsvtopn4m8vn" path="res://art/wasp.svg" id="1_5hfoy"]
 [ext_resource type="Script" uid="uid://wpdrgowhl8ur" path="res://scenes/wasp.gd" id="1_jqds0"]
+[ext_resource type="Texture2D" uid="uid://ddnm4nnd0plnm" path="res://art/wasp_wings_down.svg" id="3_a06yw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_5hfoy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_a06yw")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 14.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(56, 28)
@@ -9,8 +24,10 @@ size = Vector2(56, 28)
 [node name="Wasp" type="Area2D" unique_id=129366656]
 script = ExtResource("1_jqds0")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=199613758]
-texture = ExtResource("1_5hfoy")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1511308993]
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+animation = &"fly"
+autoplay = "fly"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1411723085]
 position = Vector2(0, 10)

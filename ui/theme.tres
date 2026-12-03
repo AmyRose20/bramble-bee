@@ -1,5 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://ctmrwtoyd55li"]
 
+[ext_resource type="FontFile" uid="uid://bxw8lqwp2l4g0" path="res://fonts/Fredoka-SemiBold.ttf" id="1_rqugq"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_disabled"]
 content_margin_left = 24.0
 content_margin_top = 12.0
@@ -83,6 +85,7 @@ corner_radius_bottom_right = 28
 corner_radius_bottom_left = 28
 
 [resource]
+default_font = ExtResource("1_rqugq")
 default_font_size = 32
 Button/colors/font_color = Color(0.169, 0.129, 0.094, 1)
 Button/colors/font_disabled_color = Color(0.4, 0.37, 0.33, 1)

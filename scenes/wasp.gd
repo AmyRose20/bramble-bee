@@ -14,7 +14,7 @@ var start_x := 0.0
 var direction := 1
 
 # A shortcut to the wasp's picture
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $Sprite2D
 
 
 func _ready() -> void:
