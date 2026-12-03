@@ -1,0 +1,508 @@
+[gd_scene format=3 uid="uid://b06b6vnnu72fp"]
+
+[ext_resource type="Texture2D" uid="uid://dwtyut2iwmupf" path="res://art/heart.svg" id="1_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://bssogw4h4ghkp" path="res://art/star.svg" id="2_5ysmq"]
+[ext_resource type="FontFile" uid="uid://cql6fdfwtw4o8" path="res://fonts/Nunito-Bold.ttf" id="3_5ysmq"]
+[ext_resource type="Texture2D" uid="uid://jlycdb1uo6re" path="res://art/bee_wings_up.svg" id="4_6fi6k"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ysmq"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.16862746, 0.12941177, 0.09411765, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6fi6k"]
+bg_color = Color(0.9607843, 0.7176471, 0, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.16862746, 0.12941177, 0.09411765, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+expand_margin_bottom = 6.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d0u6y"]
+bg_color = Color(0.18431373, 0.38039216, 0.1882353, 1)
+corner_radius_top_left = 200
+corner_radius_top_right = 200
+corner_radius_bottom_right = 200
+corner_radius_bottom_left = 200
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16862746, 0.12941177, 0.09411765, 1)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+expand_margin_left = 10.0
+expand_margin_top = 10.0
+expand_margin_right = 10.0
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uo2fv"]
+content_margin_left = 14.0
+content_margin_top = 14.0
+content_margin_right = 14.0
+content_margin_bottom = 14.0
+bg_color = Color(0.16862746, 0.12941177, 0.09411765, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="HUD" type="CanvasLayer" unique_id=1730920033]
+
+[node name="Lives" type="HBoxContainer" parent="." unique_id=1977310204]
+offset_left = 24.0
+offset_top = 36.0
+offset_right = 184.0
+offset_bottom = 80.0
+theme_override_constants/separation = 8
+
+[node name="Heart1" type="TextureRect" parent="Lives" unique_id=371967462]
+layout_mode = 2
+texture = ExtResource("1_oo0fn")
+
+[node name="Heart2" type="TextureRect" parent="Lives" unique_id=664723332]
+layout_mode = 2
+texture = ExtResource("1_oo0fn")
+
+[node name="Heart3" type="TextureRect" parent="Lives" unique_id=1417698836]
+layout_mode = 2
+texture = ExtResource("1_oo0fn")
+
+[node name="LevelName" type="Label" parent="." unique_id=1198604734]
+offset_top = 40.0
+offset_right = 720.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 36
+text = "Level 1"
+horizontal_alignment = 1
+
+[node name="PauseButton" type="Button" parent="." unique_id=1374364053]
+custom_minimum_size = Vector2(76, 64)
+offset_left = 620.0
+offset_top = 28.0
+offset_right = 690.0
+offset_bottom = 102.0
+theme_type_variation = &"WhiteButton"
+theme_override_font_sizes/font_size = 28
+text = "II"
+
+[node name="FlowerBar" type="HBoxContainer" parent="." unique_id=1344001032]
+offset_left = 24.0
+offset_top = 112.0
+offset_right = 696.0
+offset_bottom = 156.0
+theme_override_constants/separation = 16
+
+[node name="FlowersWord" type="Label" parent="FlowerBar" unique_id=1562143386]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5ysmq")
+theme_override_font_sizes/font_size = 26
+text = "Flowers"
+
+[node name="FlowerProgress" type="ProgressBar" parent="FlowerBar" unique_id=680891223]
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_5ysmq")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6fi6k")
+show_percentage = false
+
+[node name="FlowerCounter" type="Label" parent="FlowerBar" unique_id=969136874]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16862746, 0.12941177, 0.09411765, 1)
+theme_override_font_sizes/font_size = 26
+text = "0/5"
+horizontal_alignment = 2
+
+[node name="PauseMenu" type="Control" parent="." unique_id=1313015851]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="PauseMenu" unique_id=618143864]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="Panel" type="PanelContainer" parent="PauseMenu" unique_id=1723274445]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Items" type="VBoxContainer" parent="PauseMenu/Panel" unique_id=1768854742]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="PausedTitle" type="Label" parent="PauseMenu/Panel/Items" unique_id=776287158]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Paused"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Panel/Items" unique_id=1386133957]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="PauseMenu/Panel/Items" unique_id=1060048676]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_type_variation = &"WhiteButton"
+text = "Restart"
+
+[node name="MenuButton" type="Button" parent="PauseMenu/Panel/Items" unique_id=2058105206]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_type_variation = &"WhiteButton"
+text = "Menu"
+
+[node name="GameOverMenu" type="Control" parent="." unique_id=734288751]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="GameOverMenu" unique_id=1129182952]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.39215687)
+
+[node name="Panel" type="PanelContainer" parent="GameOverMenu" unique_id=78253066]
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Items" type="VBoxContainer" parent="GameOverMenu/Panel" unique_id=1269063649]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="GameOverTitle" type="Label" parent="GameOverMenu/Panel/Items" unique_id=888581487]
+layout_mode = 2
+theme_override_font_sizes/font_size = 56
+text = "Game Over"
+horizontal_alignment = 1
+
+[node name="GameOverStats" type="Label" parent="GameOverMenu/Panel/Items" unique_id=739827489]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Stats"
+horizontal_alignment = 1
+
+[node name="TryAgainButton" type="Button" parent="GameOverMenu/Panel/Items" unique_id=1890254633]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "Try again
+"
+
+[node name="MenuButton" type="Button" parent="GameOverMenu/Panel/Items" unique_id=601378135]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_type_variation = &"WhiteButton"
+text = "Menu"
+
+[node name="LevelCompleteMenu" type="Control" parent="." unique_id=1302952838]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="LevelCompleteMenu" unique_id=179232170]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.25490198, 0.5019608, 0.23529412, 1)
+
+[node name="Blob1" type="Panel" parent="LevelCompleteMenu" unique_id=2048354454]
+layout_mode = 1
+offset_left = -160.0
+offset_top = -60.0
+offset_right = 240.0
+offset_bottom = 340.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
+
+[node name="Blob2" type="Panel" parent="LevelCompleteMenu" unique_id=975736946]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -220.0
+offset_top = 160.0
+offset_right = 180.0
+offset_bottom = 560.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
+
+[node name="Blob3" type="Panel" parent="LevelCompleteMenu" unique_id=344987631]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -280.0
+offset_right = 200.0
+offset_bottom = 120.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
+
+[node name="Blob4" type="Panel" parent="LevelCompleteMenu" unique_id=1147425527]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -220.0
+offset_right = 160.0
+offset_bottom = 180.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d0u6y")
+
+[node name="Panel" type="PanelContainer" parent="LevelCompleteMenu" unique_id=994032263]
+custom_minimum_size = Vector2(560, 900)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Items" type="VBoxContainer" parent="LevelCompleteMenu/Panel" unique_id=2000468847]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="BeeSpace" type="Control" parent="LevelCompleteMenu/Panel/Items" unique_id=1733534695]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="LevelLabel" type="Label" parent="LevelCompleteMenu/Panel/Items" unique_id=1493823079]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_5ysmq")
+theme_override_font_sizes/font_size = 26
+text = "Level 1"
+horizontal_alignment = 1
+
+[node name="CompleteTitle" type="Label" parent="LevelCompleteMenu/Panel/Items" unique_id=258332824]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Level Complete!"
+horizontal_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="LevelCompleteMenu/Panel/Items" unique_id=185444943]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="LevelCompleteMenu/Panel/Items/Stars" unique_id=587008915]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 9
+texture = ExtResource("2_5ysmq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="LevelCompleteMenu/Panel/Items/Stars" unique_id=2100970644]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("2_5ysmq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="LevelCompleteMenu/Panel/Items/Stars" unique_id=488332783]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_vertical = 9
+texture = ExtResource("2_5ysmq")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatBoxes" type="HBoxContainer" parent="LevelCompleteMenu/Panel/Items" unique_id=2093168059]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="FlowersBox" type="PanelContainer" parent="LevelCompleteMenu/Panel/Items/StatBoxes" unique_id=1839806672]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelCompleteMenu/Panel/Items/StatBoxes/FlowersBox" unique_id=1525820038]
+layout_mode = 2
+
+[node name="Value" type="Label" parent="LevelCompleteMenu/Panel/Items/StatBoxes/FlowersBox/VBoxContainer" unique_id=1768074038]
+layout_mode = 2
+text = "5 / 5"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="LevelCompleteMenu/Panel/Items/StatBoxes/FlowersBox/VBoxContainer" unique_id=1648060074]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Flowers"
+horizontal_alignment = 1
+
+[node name="TimeBox" type="PanelContainer" parent="LevelCompleteMenu/Panel/Items/StatBoxes" unique_id=2105285449]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelCompleteMenu/Panel/Items/StatBoxes/TimeBox" unique_id=1480013923]
+layout_mode = 2
+
+[node name="Value" type="Label" parent="LevelCompleteMenu/Panel/Items/StatBoxes/TimeBox/VBoxContainer" unique_id=774641157]
+layout_mode = 2
+text = "5 / 5"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="LevelCompleteMenu/Panel/Items/StatBoxes/TimeBox/VBoxContainer" unique_id=393798827]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Time"
+horizontal_alignment = 1
+
+[node name="LivesBox" type="PanelContainer" parent="LevelCompleteMenu/Panel/Items/StatBoxes" unique_id=1736621734]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LevelCompleteMenu/Panel/Items/StatBoxes/LivesBox" unique_id=294550412]
+layout_mode = 2
+
+[node name="Value" type="Label" parent="LevelCompleteMenu/Panel/Items/StatBoxes/LivesBox/VBoxContainer" unique_id=1605699121]
+layout_mode = 2
+text = "5 / 5"
+horizontal_alignment = 1
+
+[node name="Caption" type="Label" parent="LevelCompleteMenu/Panel/Items/StatBoxes/LivesBox/VBoxContainer" unique_id=1434724938]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Lives left"
+horizontal_alignment = 1
+
+[node name="Stats" type="Label" parent="LevelCompleteMenu/Panel/Items" unique_id=796281992]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9529412, 0.76862746, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_uo2fv")
+text = "Score 1,250"
+horizontal_alignment = 1
+
+[node name="NextButton" type="Button" parent="LevelCompleteMenu/Panel/Items" unique_id=91438266]
+custom_minimum_size = Vector2(0, 96)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+disabled = true
+text = "Next level"
+
+[node name="SmallButtons" type="HBoxContainer" parent="LevelCompleteMenu/Panel/Items" unique_id=127053127]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="RetryButton" type="Button" parent="LevelCompleteMenu/Panel/Items/SmallButtons" unique_id=702320679]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WhiteButton"
+text = "Retry"
+
+[node name="MenuButton" type="Button" parent="LevelCompleteMenu/Panel/Items/SmallButtons" unique_id=748766362]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"WhiteButton"
+text = "Menu"
+
+[node name="PeekBee" type="TextureRect" parent="LevelCompleteMenu" unique_id=586411509]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -545.0
+offset_right = 90.0
+offset_bottom = -395.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("4_6fi6k")
+expand_mode = 1
+stretch_mode = 5

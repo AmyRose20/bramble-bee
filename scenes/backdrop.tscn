@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cbptmlcbf8oe8"]
+
+[ext_resource type="Texture2D" uid="uid://rm0vw3dgosqi" path="res://art/clouds.svg" id="1_ft3hw"]
+[ext_resource type="Texture2D" uid="uid://b3la3jniq7ti5" path="res://art/hills.svg" id="2_jnrk1"]
+
+[node name="Backdrop" type="Node2D" unique_id=1016561349]
+
+[node name="Clouds" type="Parallax2D" parent="." unique_id=1161495968]
+scroll_scale = Vector2(1, 0.3)
+repeat_size = Vector2(720, 1280)
+autoscroll = Vector2(-10, 0)
+repeat_times = 3
+
+[node name="Cloud1" type="Sprite2D" parent="Clouds" unique_id=1621927987]
+position = Vector2(0, 120)
+texture = ExtResource("1_ft3hw")
+centered = false
+
+[node name="Cloud2" type="Sprite2D" parent="Clouds" unique_id=722693087]
+position = Vector2(0, 760)
+texture = ExtResource("1_ft3hw")
+centered = false
+flip_h = true
+
+[node name="Hills" type="Parallax2D" parent="." unique_id=1477782334]
+scroll_scale = Vector2(0.6, 0.6)
+
+[node name="HillsSprite" type="Sprite2D" parent="Hills" unique_id=1103670134]
+position = Vector2(0, 700)
+texture = ExtResource("2_jnrk1")
+centered = false

@@ -2,14 +2,14 @@
 
 [ext_resource type="Script" uid="uid://bkedb701uxdtr" path="res://scenes/level.gd" id="1_llmnb"]
 [ext_resource type="PackedScene" uid="uid://815v5hdtn01d" path="res://scenes/leaf.tscn" id="2_bxvfk"]
+[ext_resource type="PackedScene" uid="uid://cbptmlcbf8oe8" path="res://scenes/backdrop.tscn" id="2_jcegm"]
 [ext_resource type="PackedScene" uid="uid://bej5ap71bppnp" path="res://scenes/flower.tscn" id="3_0ccdt"]
 [ext_resource type="PackedScene" uid="uid://ccjolkeh6u6pm" path="res://scenes/bramble.tscn" id="4_fdybv"]
 [ext_resource type="PackedScene" uid="uid://b7rndcedgrlqn" path="res://scenes/wasp.tscn" id="5_6k4x2"]
 [ext_resource type="PackedScene" uid="uid://ckv6j7gnclstc" path="res://scenes/bee.tscn" id="6_c66uu"]
 [ext_resource type="Script" uid="uid://btcimcqwoh8q1" path="res://scenes/bee.gd" id="7_hycxa"]
 [ext_resource type="PackedScene" uid="uid://dndgwd4jwa1be" path="res://scenes/controls.tscn" id="10_4plrv"]
-[ext_resource type="Texture2D" uid="uid://dwtyut2iwmupf" path="res://art/heart.svg" id="11_dlex5"]
-[ext_resource type="Texture2D" uid="uid://bssogw4h4ghkp" path="res://art/star.svg" id="12_dokr0"]
+[ext_resource type="PackedScene" uid="uid://b06b6vnnu72fp" path="res://scenes/hud.tscn" id="10_jcegm"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_g4v7s"]
 
@@ -23,6 +23,9 @@
 script = ExtResource("1_llmnb")
 level_number = 8
 level_height = 3840
+stem_count = 0
+
+[node name="Backdrop" parent="." unique_id=1016561349 instance=ExtResource("2_jcegm")]
 
 [node name="Ground" type="ColorRect" parent="." unique_id=952843408]
 offset_top = 1050.0
@@ -209,255 +212,6 @@ position = Vector2(720, 0)
 rotation = -1.5707964
 shape = SubResource("WorldBoundaryShape2D_d0u6y")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=730267735]
-
-[node name="FlowerCounter" type="Label" parent="HUD" unique_id=745808933]
-offset_left = 470.0
-offset_top = 40.0
-offset_right = 600.0
-offset_bottom = 95.0
-theme_override_colors/font_color = Color(0.16862746, 0.12941177, 0.09411765, 1)
-theme_override_font_sizes/font_size = 40
-text = "0/5"
-horizontal_alignment = 2
-
-[node name="Lives" type="HBoxContainer" parent="HUD" unique_id=1386032797]
-offset_left = 24.0
-offset_top = 36.0
-offset_right = 184.0
-offset_bottom = 80.0
-theme_override_constants/separation = 8
-
-[node name="Heart1" type="TextureRect" parent="HUD/Lives" unique_id=677292175]
-layout_mode = 2
-texture = ExtResource("11_dlex5")
-
-[node name="Heart2" type="TextureRect" parent="HUD/Lives" unique_id=1969400547]
-layout_mode = 2
-texture = ExtResource("11_dlex5")
-
-[node name="Heart3" type="TextureRect" parent="HUD/Lives" unique_id=1756062204]
-layout_mode = 2
-texture = ExtResource("11_dlex5")
-
-[node name="LevelName" type="Label" parent="HUD" unique_id=661581398]
-offset_top = 40.0
-offset_right = 720.0
-offset_bottom = 90.0
-theme_override_font_sizes/font_size = 36
-text = "Level 1"
-horizontal_alignment = 1
-
-[node name="PauseButton" type="Button" parent="HUD" unique_id=887873667]
-custom_minimum_size = Vector2(76, 64)
-offset_left = 620.0
-offset_top = 28.0
-offset_right = 690.0
-offset_bottom = 102.0
-theme_override_font_sizes/font_size = 28
-text = "II"
-
-[node name="PauseMenu" type="Control" parent="HUD" unique_id=1307125290]
-process_mode = 3
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Dim" type="ColorRect" parent="HUD/PauseMenu" unique_id=766172994]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.39215687)
-
-[node name="Panel" type="PanelContainer" parent="HUD/PauseMenu" unique_id=1694296731]
-custom_minimum_size = Vector2(440, 0)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 32.0
-offset_bottom = 32.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Items" type="VBoxContainer" parent="HUD/PauseMenu/Panel" unique_id=1960335535]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="PausedTitle" type="Label" parent="HUD/PauseMenu/Panel/Items" unique_id=415165220]
-layout_mode = 2
-theme_override_font_sizes/font_size = 56
-text = "Paused"
-horizontal_alignment = 1
-
-[node name="ResumeButton" type="Button" parent="HUD/PauseMenu/Panel/Items" unique_id=1854544071]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-text = "Resume"
-
-[node name="RestartButton" type="Button" parent="HUD/PauseMenu/Panel/Items" unique_id=809081518]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-text = "Restart"
-
-[node name="MenuButton" type="Button" parent="HUD/PauseMenu/Panel/Items" unique_id=639377676]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-text = "Menu"
-
-[node name="GameOverMenu" type="Control" parent="HUD" unique_id=1549025009]
-process_mode = 3
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Dim" type="ColorRect" parent="HUD/GameOverMenu" unique_id=1116988553]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.39215687)
-
-[node name="Panel" type="PanelContainer" parent="HUD/GameOverMenu" unique_id=1671352104]
-custom_minimum_size = Vector2(440, 0)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 32.0
-offset_bottom = 32.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Items" type="VBoxContainer" parent="HUD/GameOverMenu/Panel" unique_id=1799524806]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="GameOverTitle" type="Label" parent="HUD/GameOverMenu/Panel/Items" unique_id=377555860]
-layout_mode = 2
-theme_override_font_sizes/font_size = 56
-text = "Game Over"
-horizontal_alignment = 1
-
-[node name="GameOverStats" type="Label" parent="HUD/GameOverMenu/Panel/Items" unique_id=798210274]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Stats"
-horizontal_alignment = 1
-
-[node name="TryAgainButton" type="Button" parent="HUD/GameOverMenu/Panel/Items" unique_id=634227838]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-text = "Try again
-"
-
-[node name="MenuButton" type="Button" parent="HUD/GameOverMenu/Panel/Items" unique_id=9364902]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-text = "Menu"
-
-[node name="LevelCompleteMenu" type="Control" parent="HUD" unique_id=1948136993]
-process_mode = 3
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Dim" type="ColorRect" parent="HUD/LevelCompleteMenu" unique_id=1476066254]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 0.39215687)
-
-[node name="Panel" type="PanelContainer" parent="HUD/LevelCompleteMenu" unique_id=1502854700]
-custom_minimum_size = Vector2(440, 0)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -32.0
-offset_top = -32.0
-offset_right = 32.0
-offset_bottom = 32.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="Items" type="VBoxContainer" parent="HUD/LevelCompleteMenu/Panel" unique_id=1802586836]
-layout_mode = 2
-theme_override_constants/separation = 20
-
-[node name="CompleteTitle" type="Label" parent="HUD/LevelCompleteMenu/Panel/Items" unique_id=1626031860]
-layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "Level Complete!"
-horizontal_alignment = 1
-
-[node name="Stars" type="HBoxContainer" parent="HUD/LevelCompleteMenu/Panel/Items" unique_id=513454732]
-layout_mode = 2
-alignment = 1
-
-[node name="Star1" type="TextureRect" parent="HUD/LevelCompleteMenu/Panel/Items/Stars" unique_id=677433469]
-layout_mode = 2
-texture = ExtResource("12_dokr0")
-
-[node name="Star2" type="TextureRect" parent="HUD/LevelCompleteMenu/Panel/Items/Stars" unique_id=26652757]
-layout_mode = 2
-texture = ExtResource("12_dokr0")
-
-[node name="Star3" type="TextureRect" parent="HUD/LevelCompleteMenu/Panel/Items/Stars" unique_id=1730461241]
-layout_mode = 2
-texture = ExtResource("12_dokr0")
-
-[node name="Stats" type="Label" parent="HUD/LevelCompleteMenu/Panel/Items" unique_id=1859000263]
-layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Stats"
-horizontal_alignment = 1
-
-[node name="NextButton" type="Button" parent="HUD/LevelCompleteMenu/Panel/Items" unique_id=264645846]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-disabled = true
-text = "Next level"
-
-[node name="RetryButton" type="Button" parent="HUD/LevelCompleteMenu/Panel/Items" unique_id=691268609]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-text = "Retry
-"
-
-[node name="MenuButton" type="Button" parent="HUD/LevelCompleteMenu/Panel/Items" unique_id=1779452386]
-custom_minimum_size = Vector2(0, 80)
-layout_mode = 2
-text = "Menu"
-
 [node name="Controls" parent="." unique_id=742164496 instance=ExtResource("10_4plrv")]
+
+[node name="HUD" parent="." unique_id=1730920033 instance=ExtResource("10_jcegm")]

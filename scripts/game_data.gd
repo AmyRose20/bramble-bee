@@ -10,8 +10,9 @@ var current_level := 1
 # The highest level the player is allowed to play
 var unlocked_level := 1
 # Best results for each level, looked up by level number
-var best_stars := {}   # e.g. { 1: 3, 2: 2 }
-var best_times := {}   # e.g. { 1: 42.5, 2: 65.0 }  (seconds)
+var best_stars := {}    # e.g. { 1: 3, 2: 2 }
+var best_times := {}    # e.g. { 1: 42.5, 2: 65.0 }  (seconds)
+var best_scores := {}   # e.g. { 1: 1860, 2: 2400 }
 
 
 func _ready() -> void:
@@ -57,8 +58,9 @@ func start_next_level() -> void:
 	start_level(current_level + 1)
 
 
-# Called when a level is finished: keep the best results and unlock the next level
-func record_result(level: int, stars: int, time: float) -> void:
+# Called when a level is finished: keep the best results and unlock the next level.
+# Returns true if this is a new best score for the level.
+func record_result(level: int, stars: int, time: float, score: int) -> bool:
 	# More stars than before? Keep them
 	if stars > best_stars.get(level, 0):
 		best_stars[level] = stars
@@ -67,11 +69,31 @@ func record_result(level: int, stars: int, time: float) -> void:
 	if not best_times.has(level) or time < best_times[level]:
 		best_times[level] = time
 
+	# Higher score than before (or first time)? Keep it
+	var is_new_best: bool = score > best_scores.get(level, 0)
+	if is_new_best:
+		best_scores[level] = score
+
 	# Unlock the next level
 	if level + 1 > unlocked_level and level < LEVEL_COUNT:
 		unlocked_level = level + 1
 
 	save_progress()
+	return is_new_best
+
+
+# Show a number with commas, e.g. 12480 -> "12,480"
+func format_number(number: int) -> String:
+	var digits := str(number)
+	var result := ""
+	var count := 0
+	# Work backwards from the last digit, adding a comma every 3 digits
+	for i in range(digits.length() - 1, -1, -1):
+		if count > 0 and count % 3 == 0:
+			result = "," + result
+		result = digits[i] + result
+		count += 1
+	return result
 
 
 # ---------- Saving and loading ----------
@@ -81,6 +103,7 @@ func save_progress() -> void:
 	save.set_value("progress", "unlocked_level", unlocked_level)
 	save.set_value("progress", "best_stars", best_stars)
 	save.set_value("progress", "best_times", best_times)
+	save.set_value("progress", "best_scores", best_scores)
 	save.save(SAVE_PATH)
 
 
@@ -92,6 +115,7 @@ func load_progress() -> void:
 	unlocked_level = save.get_value("progress", "unlocked_level", 1)
 	best_stars = save.get_value("progress", "best_stars", {})
 	best_times = save.get_value("progress", "best_times", {})
+	best_scores = save.get_value("progress", "best_scores", {})
 
 
 # Wipe all progress (handy for testing)
@@ -99,4 +123,5 @@ func reset_progress() -> void:
 	unlocked_level = 1
 	best_stars = {}
 	best_times = {}
+	best_scores = {}
 	save_progress()
