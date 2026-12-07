@@ -23,7 +23,7 @@ centered = false
 flip_h = true
 
 [node name="Hills" type="Parallax2D" parent="." unique_id=1477782334]
-scroll_scale = Vector2(0.6, 0.6)
+scroll_scale = Vector2(0.6, 1)
 
 [node name="HillsSprite" type="Sprite2D" parent="Hills" unique_id=1103670134]
 position = Vector2(0, 700)
