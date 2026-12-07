@@ -4,7 +4,7 @@ A small 2D arcade game for Android, built with **Godot 4** and **GDScript**.
 
 Fly a bee through an Irish hedgerow, hop between leaf platforms and collect every flower to finish the level.
 
-> **Status:** In development. Aiming for a Google Play release in early 2027.
+> **Status:** In closed testing on Google Play. Public release planned for early 2027.
 
 ## About
 
@@ -61,7 +61,7 @@ On phones, each button has a large invisible touch zone: the left half of the bo
 - [x] Part 6: Screens (title, HUD, pause, level complete, game over)
 - [x] Part 7: Ten levels and saving progress
 - [x] Part 8: Art and sound
-- [ ] Part 9: Upload for closed testing
+- [x] Part 9: Upload for closed testing
 
 ### Phase 2: Testing and launch
 - [ ] Part 10: Closed testing (14 days)
@@ -82,6 +82,10 @@ On phones, each button has a large invisible touch zone: the left half of the bo
 3. Press **F5** to play on your PC.
 
 To run on an Android phone, set the Java and Android SDK paths in **Editor → Editor Settings → Export → Android**, enable USB or wireless debugging on the phone, and use **Remote Deploy**.
+
+## Privacy
+
+Bramble Bee collects no personal data. Progress, scores and the sound setting are saved only on your device. Read the full [privacy policy](https://amyrose20.github.io/bramble-bee/privacy-policy.html).
 
 ## Author
 
